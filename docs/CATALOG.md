@@ -2793,6 +2793,20 @@ id.nil? ... self.id = 99 ... end`), lalu diverifikasi 2 repro kilau cocok CRuby.
 - Akar masalah: terukur hanya sampai "mengganti nama `[]`/`[]=` menghilangkan peringatan"; mekanisme penggabungan tidak terbukti. Biaya: lihat R10.
 - Klasifikasi: batas inferensi (kinerja). Kilau tidak mengubah nama `[]`/`[]=` karena `session["user_id"]` adalah API Rails-like yang dituju.
 
+## K-070: `OpenSSL::Digest.hexdigest("SHA256", nil)` mengembalikan digest string kosong; CRuby raise TypeError
+
+- Lapisan: paket `openssl` Spinel (`packages/openssl/openssl/digest.rb`). Celah serupa K-068, ditemukan 2026-12-12 saat menelusurinya.
+- Repro: `repro/k070_digest_hexdigest_nil.rb`, diukur 2026-12-12 pada `2026.11.29+5734 (377c2aebd2)`: CRuby `TypeError`; Spinel `e3b0c442...` (SHA-256 dari string kosong), tanpa error.
+- Akar (dari membaca sumber, perbaikannya belum diuji): class method meneruskan ke `new(name).hexdigest(data)`, dan `#digest(data = nil)` menganggap `nil` berarti "tanpa argumen", sehingga mengembalikan hasil state kosong. Jalur ini berbeda dari K-068.
+- Klasifikasi: divergensi perilaku, salah diam-diam. Status: **belum diperbaiki**, tidak termasuk PR K-068.
+
+## K-071: salt `nil` di `PKCS5.pbkdf2_hmac` dan `KDF.hkdf` raise NoMethodError, bukan TypeError
+
+- Lapisan: paket `openssl` Spinel (`kdf.rb`). Ditemukan 2026-12-12 bersama K-070.
+- Repro: `repro/k071_kdf_nil_salt_no_method_error.rb`, diukur pada `377c2aebd2`: keduanya `NoMethodError` di Spinel, `TypeError` di CRuby.
+- Akar: belum ditelusuri.
+- Klasifikasi: hanya kelas error yang berbeda (program tetap gagal). Status: **belum diperbaiki**.
+
 ## Irisan kedua (sesi, CSRF, autentikasi): fakta desain dan tabel pengukuran
 
 Fakta desain yang harus diketahui pengguna kerangka ini (diperiksa terhadap kode dan `make e2e`, 2026-11-21):
