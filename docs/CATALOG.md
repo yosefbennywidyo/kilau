@@ -2778,6 +2778,8 @@ id.nil? ... self.id = 99 ... end`), lalu diverifikasi 2 repro kilau cocok CRuby.
 - Dampak di Kilau: `Kilau::Session#initialize` raise `ArgumentError` untuk rahasia `nil` atau kosong (tes `nil secret raises` di `framework/test/session_test.rb`), sehingga perilaku sama di kedua runtime. `Password` memvalidasi `nil`/kosong sebelum PBKDF2.
 - **Ukur ulang 2026-12-12, `2026.11.29+5734 (377c2aebd2)`:** **masih ada**: kunci `nil` lewat parameter, `nil` literal, dan data `nil` menghasilkan digest tanpa error; CRuby raise TypeError.
 
+- **Perbaikan 2026-12-12:** PR matz/spinel#14890 OPEN (commit `0b14547be4`; gate fork run 48982180516, 24/24 hijau pada basis `485d5505b1`). Akar: class method `HMAC.hexdigest`/`.digest` tidak mengoersi `key`/`data`; `nil` di slot String-atau-nil sampai ke runtime sebagai NULL dan dibaca `""`. Belum terpasang di compiler lokal.
+
 ## K-069: method `[]` / `[]=` buatan sendiri (`Kilau::Session`) melebar ke untyped; mengganti nama keduanya menghapus pelebaran itu
 
 - Lapisan: inferensi tipe compiler; pengamatan kinerja, BUKAN bug kebenaran (semua tes lulus). Jawaban untuk R10, lihat di tabel.
