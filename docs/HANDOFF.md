@@ -3,6 +3,13 @@
 Entri terbaru di atas. Entri lama (2026-09-28 s.d. 2026-11-14) dihapus pada 2026-11-15 karena isinya sudah tertutup
 atau sudah dirangkum di bawah; versi lengkap terakhir ada di commit `59e79ef` (`git show 59e79ef:docs/HANDOFF.md`).
 
+## 2026-12-12 ~20:53 WITA -- bump `377c2aebd2` terverifikasi di kilau
+
+- Kompiler terpasang `2026.11.29+5734 (377c2aebd2)`. Dari `spin clean`, di baterai: `make test` 36/36, `test-cruby` exit 0, `make e2e` 106 `ok`; 55 repro: 47 identik, 8 beda (rincian di `docs/CATALOG.md`).
+- Masih ada: K-047 (segfault / C error), K-050, K-067 (peringatan non-konvergensi), K-068 (HMAC `nil` tidak raise). `k007` kini identik.
+- Usulan urutan: K-068 dulu (hasil salah diam-diam pada HMAC), lalu K-047. Belum dimulai.
+- Benchmark dan `yield-sweep` TIDAK diukur.
+
 ## 2026-11-21 ~16:08 WIB -- irisan kedua (sesi, CSRF, autentikasi) selesai di branch `irisan-2-sesi-auth`
 
 - Keadaan: Tugas 1-6 selesai. Branch `irisan-2-sesi-auth` (worktree `kilau-session-auth`, dari `1a91c13`; belum di-merge, belum di-push). Commit: `16a2d48` cookie dan 403, `c6f8593`/`b1e81dd` sesi, `a08d489`/`a63573a`/`4b9ebe6` Guard dan CSRF dan klien tes, `39b53f8`/`57b715e` Password, `61b5c2d` Page, `3aa383a` tabel users, `98a1e50` sign-up/in/out dan perlindungan blog, lalu commit Tugas 6 (e2e, skrip bench, dokumen). `make test`, `make test-cruby` hijau; `make e2e` di `examples/blog` 106 `ok` (35 per jalan x 3 jalan + 1 cek rute): `blog`, `blog_routes`, dan `blog` dengan `KILAU_SESSION_SECRET` acak (tanpa peringatan kunci bawaan).
@@ -32,6 +39,7 @@ atau sudah dirangkum di bawah; versi lengkap terakhir ada di commit `59e79ef` (`
 - Perbaikan: PR matz/spinel#12333 (`d1f83f18b`, dari master `f6712f813`; gate fork run 44853315173 23/23 hijau; merge ke `84c4b0fd2`: 399 tes terkait lulus, check-range bersih). Thread CodeRabbit di #12237 dibalas dengan tautan ke #12333.
 - Pelajaran: cek `gh pr view --json state` sebelum menganggap push ke cabang PR masih sampai; PR yang menunggu gate bisa di-merge matz kapan saja, jadi tindak lanjut review masuk PR baru.
 - Terpasang tetap `+6753 (1296acff9)`; shape 3 dan #12333 belum terpasang. Berikutnya: install master setelah #12333 merged lalu verifikasi `k058` di kilau.
+- **Pembaruan 2026-11-23 ~14:50 WIB:** #12333 MERGED 2026-11-21 03:36Z (`d7e707a34`); temuan CodeRabbit (nil pada parameter String membaca `s[-1]` di luar literal) diperbaiki di #12337, MERGED 08:16Z (`f2a595645`). Sudah terpasang dan terverifikasi (bump `b1354828a`, lalu master `bd78fe165` memuat keduanya). Baris "belum terpasang" di atas usang. Tak ada PR terbuka di matz/spinel; celah sempit tersisa (default parameter non-String, splat kosong) belum ditangani.
 
 ## 2026-11-20 ~17:40 WIB -- PR K-064 dan shape 3 dibuka, cabang merged dibersihkan
 

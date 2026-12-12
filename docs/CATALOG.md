@@ -1,5 +1,7 @@
 # Katalog batas AOT
 
+**Bump 2026-12-12 (~20:53 WITA)** (user `git pull` master, `make deps`, `make`, `make install`; diverifikasi dari `spin clean` per paket, di baterai): compiler terpasang sekarang `2026.11.29+5734 (377c2aebd2)`, naik dari `2026.10.25+7382 (bd78fe165)` (7.068 commit upstream). `make test` **36/36** (22 + 8 + 6), 0 `(cached)`; `make test-cruby` exit 0; `make e2e` (`examples/blog`) exit 0, 106 `ok`. 55 `repro/*.rb` vs CRuby 4.0.6 `--enable-frozen-string-literal`: **47 identik, 8 beda** (`k003`, `k006`, `k015`, `k046`, `k047`, `k050`, `k056`, `k068`). `k007` kini identik. Yang dibandingkan hanya stdout dan exit code (bukan peringatan compiler): `k067` identik tetapi peringatannya masih muncul. TIDAK diukur: benchmark dan `yield-sweep`.
+
 **Bump 2026-11-21 (~13:11 WIB)** (user `git pull` master + `make install`; diverifikasi dari `spin clean` per paket, di baterai): compiler terpasang sekarang `2026.10.25+7123 (b1354828a)`, naik dari `+6753 (1296acff9)`; membawa K-058 bentuk 3 (#12237), K-061 (#12225), K-064 (#12235) dan tindak lanjut #12333. Diverifikasi di kilau: `make test` **28/28** (16 + 8 + 4), 0 `(cached)`, exit 0, 66 dtk; `make test-cruby` exit 0; `make e2e` exit 0, 35 `ok`. 52 `repro/*.rb` vs CRuby 4.0.6: **44 identik, 8 beda**; `k058` identik penuh. Beda tersisa: `k003`, `k006`, `k007`, `k015`, `k046`, `k047` (segfault exit 139, akar masalah di entri K-047), `k050`, `k056`. TIDAK diukur: benchmark dan `yield-sweep`. Belum di master: `bbdfdd021` (nil ke parameter String).
 
 **Bump 2026-11-20 (~15:39 WIB)** (user `git pull` master + `make install`; diverifikasi dari `spin clean` per paket, AC): compiler terpasang sekarang `2026.10.25+6753 (1296acff9)`, naik dari `+6441 (b98b368a1)`; membawa K-058 bentuk 2 (#12210, MERGED 2026-11-20 08:11Z oleh matz, termasuk `d4d8d22d1`). Diverifikasi di kilau: `make test` **28/28** (16 + 8 + 4), 0 `(cached)`, exit 0, 62 dtk; `make test-cruby` 29/29; `make e2e` (di `examples/blog`) exit 0, 35 `ok`. 52 `repro/*.rb` vs CRuby 4.0.6 `--enable-frozen-string-literal` (berkas ber-ARGV diberi satu argumen): **43 identik, 9 beda**, set yang sama dengan bump sebelumnya. `k058` kini beda HANYA di dua baris bentuk 3 (`NameError.new("n", :field)` -> `"n"` vs CRuby `"S[n]"`; `KeyError.new("k", ...)` -> `"k"` vs `"S[k]"`): baris `Errno::ENOENT.new` (bentuk 2) sekarang identik. Beda lain tak berubah: `k003`, `k006`, `k007`, `k015` (repro sendiri; `k015` gagal build karena `migration/migrator.rb` tak termuat), `k046` (build gagal), `k047` (segfault, exit 139; terbuka), `k050`, `k056` (penolakan bernama). TIDAK diukur: benchmark dan `yield-sweep`. Perbaikan lokal yang belum di master dan tak terpasang: shape 3 (`bb5ef3458`), K-061 (#12225 OPEN), K-064 (cabang `k064-reopen-systemcallerror-init`).
@@ -418,6 +420,7 @@ Tidak ada regresi baru di luar K-017.
 - Biaya: kebingungan saat TDD
 - Upstream: **matz/spinel#6093 merged** (2026-09-30 06:53 WIB)
 - **Perbaikan (Rencana 6 Fase 2, 2026-09-30):** node `yield` dipakai bersama semua call site, jadi tipenya diambil dari blok call site lain. Hanya satu call site → tak bertipe → ditolak "non-bool"; di samping call site berblok bool → tipe bool, lalu blok yang melempar (`({ sp_raise_nomethod(...); })`, `sp_RbVal`) di-negasi `!` → C gagal (gejala "program besar"). Di samping blok poly sudah benar (`sp_poly_truthy`). `emit_cond` (`codegen_stmt.c`) kini, sebelum dispatch tipe, melihat blok yang di-inline di call site ini: bila tail-nya tak bertipe, `block_tail_is_unresolved` (dipindah dari `codegen_fold.c` jadi helper bersama), dan tidak ada `next v` → kondisi `((yield), 0)` (bentuk sama dengan #5096). Versi pertama lupa syarat tail tak bertipe (blok `1 + 1 == 2` ikut dianggap falsy); temuan CodeRabbit di fork menambah syarat `next`. Tes `test/yield_condition_block_calls_missing_method.rb` merah sebelum, hijau sesudah, GC stress lulus, CI fork hijau, C benchmark identik. Commit `9198a689d`, **PR https://github.com/matz/spinel/pull/6093**.
+- **Ukur ulang 2026-12-12, `2026.11.29+5734 (377c2aebd2)`:** repro identik dengan CRuby (stdout dan exit code): `NoMethodError` saat run-time, bukan penolakan kompilasi. Hanya bentuk "dalam isolasi" yang diuji (bentuk di `model_test.rb` tidak).
 
 ## K-008: method yang mengembalikan hasil blok melebar ke untyped, termasuk `Post.all`
 - Lapisan: db / model
@@ -2372,6 +2375,7 @@ id.nil? ... self.id = 99 ... end`), lalu diverifikasi 2 repro kilau cocok CRuby.
   Arah perbaikan (belum dikerjakan): pass `desugar_str_range_methods` membiarkan `method`/`public_method`, dan StrRange dibawa lewat slot self
   (holder PolyArray seperti jalur `bam_poly`); minimal: penolakan bernama, bukan crash.
 - Status: akar masalah diketahui; belum diperbaiki; belum diajukan ke upstream.
+- **Ukur ulang 2026-12-12, `2026.11.29+5734 (377c2aebd2)`:** **masih ada.** `r.method(:to_a).call` dan `r.method(:include?).call("b")` pada Range String segfault (exit 139); `(1.0..2.0).method(:include?).call(1.5)` masih C error (`operand of type 'sp_FloatRange'`).
 
 ## K-048: `super` tanpa argumen di `initialize` exception yang punya parameter rest -> C error mentah
 
@@ -2420,6 +2424,7 @@ id.nil? ... self.id = 99 ... end`), lalu diverifikasi 2 repro kilau cocok CRuby.
 - Klasifikasi: beda perilaku (penolakan bernama, bukan nilai salah); program yang menyelamatkan NoMethodError tak bisa
   di-compile.
 - Status: dicatat; belum diajukan ke upstream.
+- **Ukur ulang 2026-12-12, `2026.11.29+5734 (377c2aebd2)`:** **masih ada**: `unsupported call ... 'tag'` saat kompilasi (1 refusal).
 
 ## K-051: `NoMethodError#initialize` milik program dijalankan oleh arm dispatcher def bersyarat
 
@@ -2759,6 +2764,7 @@ id.nil? ... self.id = 99 ... end`), lalu diverifikasi 2 repro kilau cocok CRuby.
 - Akar masalah: **belum ditemukan**. Yang terbukti hanya syarat di atas. Belum dibaca/diinstrumentasi `analyze_infer*.c` untuk menemukan slot mana yang tak berhenti bergeser.
 - Klasifikasi: bug compiler (peringatan non-konvergensi; hasil tetap benar pada repro). Belum ada issue/PR di spinel; kandidat perbaikan (pengguna memutuskan).
 - Dampak di Kilau dan solusi: handler dan `Page.for` memanggil `request.session[...]` langsung, tidak pernah mengikatnya ke variabel lokal yang kemudian ditulis; stub di `framework/test/session_guard_test.rb` menjelaskannya. `make test` memuat tak satu pun peringatan ini.
+- **Ukur ulang 2026-12-12, `2026.11.29+5734 (377c2aebd2)`:** **masih ada**: peringatan `did not converge in 128 rounds` tetap muncul; keluaran program sama dengan CRuby.
 
 ## K-068: `OpenSSL::HMAC` dengan kunci `nil` (lewat parameter) atau data `nil` tidak raise di Spinel; CRuby raise TypeError
 
@@ -2770,6 +2776,7 @@ id.nil? ... self.id = 99 ... end`), lalu diverifikasi 2 repro kilau cocok CRuby.
 - Akar masalah (terukur sebagian): `HMAC.hexdigest` meneruskan `key`/`data` langsung ke `Crypto.hmac_sha256_hex(key, data)` tanpa pemeriksaan nil, dan digest yang keluar sama dengan digest string kosong, jadi `nil` dibaca sebagai `""`. Bagian runtime/FFI di bawahnya tidak dibaca.
 - Klasifikasi: divergensi perilaku dengan CRuby di paket stdlib; berbahaya untuk kunci (rahasia kosong menandatangani diam-diam).
 - Dampak di Kilau: `Kilau::Session#initialize` raise `ArgumentError` untuk rahasia `nil` atau kosong (tes `nil secret raises` di `framework/test/session_test.rb`), sehingga perilaku sama di kedua runtime. `Password` memvalidasi `nil`/kosong sebelum PBKDF2.
+- **Ukur ulang 2026-12-12, `2026.11.29+5734 (377c2aebd2)`:** **masih ada**: kunci `nil` lewat parameter, `nil` literal, dan data `nil` menghasilkan digest tanpa error; CRuby raise TypeError.
 
 ## K-069: method `[]` / `[]=` buatan sendiri (`Kilau::Session`) melebar ke untyped; mengganti nama keduanya menghapus pelebaran itu
 
