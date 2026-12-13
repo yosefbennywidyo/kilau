@@ -2800,7 +2800,7 @@ id.nil? ... self.id = 99 ... end`), lalu diverifikasi 2 repro kilau cocok CRuby.
 - Lapisan: paket `openssl` Spinel (`packages/openssl/openssl/digest.rb`). Celah serupa K-068, ditemukan 2026-12-12 saat menelusurinya.
 - Repro: `repro/k070_digest_hexdigest_nil.rb`, diukur 2026-12-12 pada `2026.11.29+5734 (377c2aebd2)`: CRuby `TypeError`; Spinel `e3b0c442...` (SHA-256 dari string kosong), tanpa error.
 - Akar (terbukti 2026-12-12): class method meneruskan ke `new(name).hexdigest(data)`, dan `#digest(data = nil)` menganggap `nil` berarti "tanpa argumen". Kena juga `.digest`, `.base64digest`, `#digest(nil)` dan `#hexdigest(nil)`; `#base64digest(nil)` memang sama di CRuby. Jalur ini berbeda dari K-068.
-- Klasifikasi: divergensi perilaku, salah diam-diam. Status: **PR matz/spinel#14906 OPEN** (commit `2ef5d447f5`; gate fork run 48988160592, 24/24 hijau pada basis `50e08ceb27`). Belum terpasang di compiler lokal.
+- Klasifikasi: divergensi perilaku, salah diam-diam. Status: **PR matz/spinel#14906 MERGED** (`79a61bd679`; susulan untuk argumen Symbol `:__sp_absent` di branch `digest-splat-args`, belum ada PR) (commit `2ef5d447f5`; gate fork run 48988160592, 24/24 hijau pada basis `50e08ceb27`). Belum terpasang di compiler lokal.
 
 ## K-071: salt `nil` di `PKCS5.pbkdf2_hmac` dan `KDF.hkdf` raise NoMethodError, bukan TypeError
 
