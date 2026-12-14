@@ -2,9 +2,9 @@
 # frameworks the blog uses: no asset pipeline, mailer, jobs or cable.
 source "https://rubygems.org"
 
-gem "railties", "8.1.4"
-gem "activerecord", "8.1.4"
-gem "actionpack", "8.1.4"
-gem "actionview", "8.1.4"
+gem "railties", "8.1.4.1"
+gem "activerecord", "8.1.4.1"
+gem "actionpack", "8.1.4.1"
+gem "actionview", "8.1.4.1"
 gem "puma", "8.0.2"
-gem "sqlite3", "2.9.6"
+gem "sqlite3", "2.10.2"
