@@ -3,6 +3,13 @@
 Entri terbaru di atas. Entri lama (2026-09-28 s.d. 2026-11-14) dihapus pada 2026-11-15 karena isinya sudah tertutup
 atau sudah dirangkum di bawah; versi lengkap terakhir ada di commit `59e79ef` (`git show 59e79ef:docs/HANDOFF.md`).
 
+## 2026-12-14 ~09:00 WITA -- bump `ad36eaca95` terverifikasi di kilau
+
+- Kompiler terpasang `2026.11.29+6346 (ad36eaca95)` (`make clean`, `COPT=-O2`, di AC). Dari `spin clean`: `make test` 36/36, `test-cruby` exit 0, `make e2e` (`examples/blog`) 106 `ok`; 57 `repro/*.rb` vs CRuby: 50 identik, 7 beda (`k003`, `k006`, `k046`, `k047`, `k050`, `k056`, `k071`). Hanya stdout dan exit code; peringatan `k067` masih muncul.
+- K-068 dan K-070 tuntas upstream (matz/spinel#14890, #14906, #15123) dan repro-nya kini identik; `k015` juga.
+- Masih ada: K-047, K-050, K-067 (peringatan), K-071 (kelas error salt `nil`). Belum dilaporkan: default `(omitted = true; nil)` di compiler bertabrakan dengan Symbol `:__sp_absent`.
+- TIDAK diukur: benchmark dan `yield-sweep`.
+
 ## 2026-12-12 ~20:53 WITA -- bump `377c2aebd2` terverifikasi di kilau
 
 - Kompiler terpasang `2026.11.29+5734 (377c2aebd2)`. Dari `spin clean`, di baterai: `make test` 36/36, `test-cruby` exit 0, `make e2e` 106 `ok`; 55 repro: 47 identik, 8 beda (rincian di `docs/CATALOG.md`).
