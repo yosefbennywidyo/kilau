@@ -95,7 +95,7 @@ di kedua engine.
 | K-047 | Method pada Range String (`.method(:to_a).call` → `[]`); Range Float = C error | **nilai salah diam-diam** / C error | **diperbaiki upstream** (#17697) |
 | K-048 | `super` tanpa argumen di `initialize(*args)` exception (termasuk subclass `AppError < StandardError`) | **C error mentah** | **diperbaiki upstream oleh matz** (`728e0e567`; PR kita #11906 ditutup) |
 | K-049 | ivar di method yang ditambahkan ke exception builtin (`class RuntimeError; ... @own = 1`) | **C error mentah** | **diperbaiki upstream** (#11907, #11909, #11908; lanjutan #11913 merged) |
-| K-050 | method yang tidak ada pada Fiber ditolak saat kompilasi (CRuby: NoMethodError run-time) | penolakan bernama | terbuka, belum diajukan |
+| K-050 | method yang tidak ada pada Fiber ditolak saat kompilasi (CRuby: NoMethodError run-time) | penolakan bernama | selesai, matz/spinel#17763 (2026-12-23) |
 | K-051 | `NoMethodError#initialize` program dijalankan arm dispatcher def bersyarat; bentuk `(*a, **k)` ditolak | nilai salah (pesan) / penolakan | SELESAI: matz/spinel#11961 (`1dd33c481` + `2d39a7b3c`, 2026-11-16) |
 | K-052 | `super` dengan rest/splat ke subclass `Errno::*`/`SystemExit` ditolak saat kompilasi (CRuby menjalankannya) | penolakan bernama | SELESAI: matz/spinel#11954 (2026-11-16, `81bac3b7e`) |
 | K-053 | `respond_to?` statis untuk 16 accessor exception bergerbang kelas menjawab true di semua kelas exception | nilai salah | SELESAI: matz/spinel#11962 (`22a374a5f`, 2026-11-16) |

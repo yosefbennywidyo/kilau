@@ -3,6 +3,12 @@
 Entri terbaru di atas. Entri lama (2026-09-28 s.d. 2026-11-14) dihapus pada 2026-11-15 karena isinya sudah tertutup
 atau sudah dirangkum di bawah; versi lengkap terakhir ada di commit `59e79ef` (`git show 59e79ef:docs/HANDOFF.md`).
 
+## 2026-12-23 ~18:20 WITA -- bump `ec3b9fc963` terverifikasi di kilau
+
+- Kompiler terpasang `2026.12.22+1118 (ec3b9fc963)` (`make clean && make install COPT=-O2`). Dari `spin clean`: `make test` 36/36, `test-cruby` 37 `ok`, `make e2e` (`examples/blog`) 106 `ok`; 57 `repro/*.rb` vs CRuby: 53 identik, 4 beda (`k003`, `k006`, `k046`, `k056`). Hanya stdout dan exit code.
+- Tertutup oleh bump ini: K-050 (matz/spinel#17763).
+- TIDAK diukur: benchmark, `yield-sweep`, dan peringatan kompilasi repro.
+
 ## 2026-12-23 ~09:25 WITA -- bump `cf1d36fc5f` terverifikasi di kilau
 
 - Kompiler terpasang `2026.12.22+747 (cf1d36fc5f)` (`make clean && make install COPT=-O2`, di AC). Dari `spin clean`: `make test` 36/36, `test-cruby` 37 `ok`, `make e2e` (`examples/blog`) 106 `ok`; 57 `repro/*.rb` vs CRuby: 52 identik, 5 beda (`k003`, `k006`, `k046`, `k050`, `k056`). Hanya stdout dan exit code.

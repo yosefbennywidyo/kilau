@@ -1,5 +1,7 @@
 # Katalog batas AOT
 
+**Bump 2026-12-23 ~18:20 WITA**: compiler terpasang `2026.12.22+1118 (ec3b9fc963)`, naik dari `cf1d36fc5f`; 57 repro: 53 identik, 4 beda (`k003`, `k006`, `k046`, `k056`). K-050 selesai. Rincian di `docs/HANDOFF.md`.
+
 **Bump 2026-12-23 ~09:25 WITA**: compiler terpasang `2026.12.22+747 (cf1d36fc5f)`, naik dari `ad36eaca95`; 57 repro: 52 identik, 5 beda (`k003`, `k006`, `k046`, `k050`, `k056`). K-047 dan K-071 selesai; peringatan K-067 hilang. Rincian di `docs/HANDOFF.md`.
 
 **Bump 2026-12-14**: compiler terpasang `2026.11.29+6346 (ad36eaca95)`; 57 repro: 50 identik, 7 beda (`k003`, `k006`, `k046`, `k047`, `k050`, `k056`, `k071`). K-068 dan K-070 selesai. Rincian di `docs/HANDOFF.md`.
@@ -2430,6 +2432,7 @@ id.nil? ... self.id = 99 ... end`), lalu diverifikasi 2 repro kilau cocok CRuby.
   di-compile.
 - Status: dicatat; belum diajukan ke upstream.
 - **Ukur ulang 2026-12-12, `2026.11.29+5734 (377c2aebd2)`:** **masih ada**: `unsupported call ... 'tag'` saat kompilasi (1 refusal).
+- **Ukur ulang 2026-12-23 ~18:20 WITA, `2026.12.22+1118 (ec3b9fc963)`:** **TERTUTUP.** matz/spinel#17763 MERGED 2026-12-23; repro menjawab `[NoMethodError, "undefined method 'tag' for an instance of Fiber"]`, sama dengan CRuby.
 
 ## K-051: `NoMethodError#initialize` milik program dijalankan oleh arm dispatcher def bersyarat
 
