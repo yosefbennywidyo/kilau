@@ -92,17 +92,17 @@ di kedua engine.
 | K-042 s.d. K-044 | `respond_to?(:to_set)`, `method(:to_set)`, dan `size` pada Set dari `to_set` di dalam blok | nilai salah / error | **diperbaiki upstream**: K-042 (#11723), K-044 (#11805), K-043 (#11809 Array/Hash, #11839 Range Integer) |
 | K-045 | halaman list 26-37% lebih lambat, build 4× lebih lama, binary 2,3× lebih besar dibanding compiler September | **performa dan DX** | kecepatan: penyebab `-O0` lokal, selesai; waktu build/ukuran (1,76 MB vs 0,86 MB): terbuka, tak berubah di `c892caf09` (diukur 2026-11-16) |
 | K-046 | `def` di dalam reopen BERSYARAT kelas builtin dianggap tanpa syarat (`[1, 2].size` → `77` walau syaratnya salah) | **nilai salah diam-diam** | **diperbaiki upstream oleh matz** (issue #11819: `55761e4946`, `abb97b0b6a`, `962bd8d97e`); sisa: tiga bentuk alias/`attr_reader`, lihat katalog |
-| K-047 | Method pada Range String (`.method(:to_a).call` → `[]`); Range Float = C error | **nilai salah diam-diam** / C error | terbuka, belum diajukan |
+| K-047 | Method pada Range String (`.method(:to_a).call` → `[]`); Range Float = C error | **nilai salah diam-diam** / C error | **diperbaiki upstream** (#17697) |
 | K-048 | `super` tanpa argumen di `initialize(*args)` exception (termasuk subclass `AppError < StandardError`) | **C error mentah** | **diperbaiki upstream oleh matz** (`728e0e567`; PR kita #11906 ditutup) |
-| K-049 | ivar di method yang ditambahkan ke exception builtin (`class RuntimeError; ... @own = 1`) | **C error mentah** | **diperbaiki upstream** (#11907, #11909, #11908; lanjutan #11913 terbuka) |
+| K-049 | ivar di method yang ditambahkan ke exception builtin (`class RuntimeError; ... @own = 1`) | **C error mentah** | **diperbaiki upstream** (#11907, #11909, #11908; lanjutan #11913 merged) |
 | K-050 | method yang tidak ada pada Fiber ditolak saat kompilasi (CRuby: NoMethodError run-time) | penolakan bernama | terbuka, belum diajukan |
 | K-051 | `NoMethodError#initialize` program dijalankan arm dispatcher def bersyarat; bentuk `(*a, **k)` ditolak | nilai salah (pesan) / penolakan | SELESAI: matz/spinel#11961 (`1dd33c481` + `2d39a7b3c`, 2026-11-16) |
 | K-052 | `super` dengan rest/splat ke subclass `Errno::*`/`SystemExit` ditolak saat kompilasi (CRuby menjalankannya) | penolakan bernama | SELESAI: matz/spinel#11954 (2026-11-16, `81bac3b7e`) |
 | K-053 | `respond_to?` statis untuk 16 accessor exception bergerbang kelas menjawab true di semua kelas exception | nilai salah | SELESAI: matz/spinel#11962 (`22a374a5f`, 2026-11-16) |
 | K-054 | `super` dari `NoMethodError#initialize` reopen melewati `NameError#initialize` reopen | nilai salah | SELESAI: matz/spinel#12058 (2026-11-17, `1c996e939` + `68783a916`) |
 | K-055 | subclass program dari exception builtin menjawab false untuk accessor bergerbang induknya | nilai salah | SELESAI: matz/spinel#12061 (2026-11-17, `f2fa1e366`) |
-| K-056 | `def self.new` di reopen `NoMethodError` gagal dikompilasi C (`unknown type name sp_NoMethodError`) | C compile error | PR terbuka: matz/spinel#12065 |
-| K-057 | builtin exception tanpa reopen sendiri, di bawah builtin ter-reopen, melewati `initialize` reopen itu | nilai salah | PR terbuka: matz/spinel#12068 (+ commit lanjutan `d9dbccd70`: 3 temuan CodeRabbit, 2 regresi) |
+| K-056 | `def self.new` di reopen `NoMethodError` gagal dikompilasi C (`unknown type name sp_NoMethodError`) | C compile error | SELESAI: matz/spinel#12065 (2026-11-17); repro kini penolakan bernama |
+| K-057 | builtin exception tanpa reopen sendiri, di bawah builtin ter-reopen, melewati `initialize` reopen itu | nilai salah | SELESAI: matz/spinel#12068 (2026-11-17) |
 | K-058 | error runtime, `Errno::*` dan kelas dengan argumen sendiri (NameError name, KeyError key:) melewati `initialize` reopen `StandardError` | nilai salah | terbuka |
 | K-059 | `initialize` reopen builtin exception yang memakai parameter block-nya gagal dikompilasi C (`sp_IndexError_initialize` tak dideklarasikan) | C compile error | terbuka |
 | K-060 | reopen kelas `Errno::ENOENT` itu sendiri (`def initialize`) gagal dikompilasi C (`sp_2_pool_count` tak dideklarasikan) | C compile error | terbuka |

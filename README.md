@@ -58,7 +58,7 @@ The other three scenarios have not been re-measured. See `docs/FINDINGS.md` §6.
 | `examples/blog/` | The example app: migrations, controllers, models, Tera-style templates in `assets/views/`, and two entry points: `blog_routes` (generated dispatcher, the one to deploy; decision D-023) and `blog` (route table, kept for development and as a fallback) |
 | `bench/` | The Rails comparison app, the benchmark harness, raw results and `RESULTS.md`; `bench/servers/` runs the blog behind Puma, Pitchfork and Falcon |
 | `repro/` | Minimal reproductions of the Spinel limits and bugs catalogued in `docs/CATALOG.md` |
-| `docs/` | `CATALOG.md` (AOT limits, K-001 to K-042), `DECISIONS.md`, `FINDINGS.md`, `HANDOFF.md` |
+| `docs/` | `CATALOG.md` (AOT limits, K-001 to K-071), `DECISIONS.md`, `FINDINGS.md`, `HANDOFF.md` |
 
 Spinel supports no `eval`, `method_missing`, runtime `define_method` or
 reflection. Everything Rails does with runtime metaprogramming, Kilau does either

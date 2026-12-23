@@ -1,5 +1,7 @@
 # Katalog batas AOT
 
+**Bump 2026-12-23 ~09:25 WITA**: compiler terpasang `2026.12.22+747 (cf1d36fc5f)`, naik dari `ad36eaca95`; 57 repro: 52 identik, 5 beda (`k003`, `k006`, `k046`, `k050`, `k056`). K-047 dan K-071 selesai; peringatan K-067 hilang. Rincian di `docs/HANDOFF.md`.
+
 **Bump 2026-12-14**: compiler terpasang `2026.11.29+6346 (ad36eaca95)`; 57 repro: 50 identik, 7 beda (`k003`, `k006`, `k046`, `k047`, `k050`, `k056`, `k071`). K-068 dan K-070 selesai. Rincian di `docs/HANDOFF.md`.
 
 **Bump 2026-12-12 (~20:53 WITA)** (user `git pull` master, `make deps`, `make`, `make install`; diverifikasi dari `spin clean` per paket, di baterai): compiler terpasang sekarang `2026.11.29+5734 (377c2aebd2)`, naik dari `2026.10.25+7382 (bd78fe165)` (7.068 commit upstream). `make test` **36/36** (22 + 8 + 6), 0 `(cached)`; `make test-cruby` exit 0; `make e2e` (`examples/blog`) exit 0, 106 `ok`. 55 `repro/*.rb` vs CRuby 4.0.6 `--enable-frozen-string-literal`: **47 identik, 8 beda** (`k003`, `k006`, `k015`, `k046`, `k047`, `k050`, `k056`, `k068`). `k007` kini identik. Yang dibandingkan hanya stdout dan exit code (bukan peringatan compiler): `k067` identik tetapi peringatannya masih muncul. TIDAK diukur: benchmark dan `yield-sweep`.
@@ -2378,6 +2380,7 @@ id.nil? ... self.id = 99 ... end`), lalu diverifikasi 2 repro kilau cocok CRuby.
   (holder PolyArray seperti jalur `bam_poly`); minimal: penolakan bernama, bukan crash.
 - Status: akar masalah diketahui; belum diperbaiki; belum diajukan ke upstream.
 - **Ukur ulang 2026-12-12, `2026.11.29+5734 (377c2aebd2)`:** **masih ada.** `r.method(:to_a).call` dan `r.method(:include?).call("b")` pada Range String segfault (exit 139); `(1.0..2.0).method(:include?).call(1.5)` masih C error (`operand of type 'sp_FloatRange'`).
+- **Ukur ulang 2026-12-23 ~09:25 WITA, `2026.12.22+747 (cf1d36fc5f)`:** **TERTUTUP.** matz/spinel#17697 MERGED 2026-12-23 (merge `cf1d36fc5f`): objek Method pada Range String kini terikat ke Range itu. Repro identik dengan CRuby; `(1.0..2.0).method(:include?).call(1.5)` menjawab `true`, sama dengan CRuby.
 
 ## K-048: `super` tanpa argumen di `initialize` exception yang punya parameter rest -> C error mentah
 
@@ -2767,6 +2770,7 @@ id.nil? ... self.id = 99 ... end`), lalu diverifikasi 2 repro kilau cocok CRuby.
 - Klasifikasi: bug compiler (peringatan non-konvergensi; hasil tetap benar pada repro). Belum ada issue/PR di spinel; kandidat perbaikan (pengguna memutuskan).
 - Dampak di Kilau dan solusi: handler dan `Page.for` memanggil `request.session[...]` langsung, tidak pernah mengikatnya ke variabel lokal yang kemudian ditulis; stub di `framework/test/session_guard_test.rb` menjelaskannya. `make test` memuat tak satu pun peringatan ini.
 - **Ukur ulang 2026-12-12, `2026.11.29+5734 (377c2aebd2)`:** **masih ada**: peringatan `did not converge in 128 rounds` tetap muncul; keluaran program sama dengan CRuby.
+- **Ukur ulang 2026-12-23 ~09:25 WITA, `2026.12.22+747 (cf1d36fc5f)`:** peringatan **tidak muncul lagi** pada `k067` maupun `k067b`, keluaran sama dengan CRuby. Commit yang menghilangkannya tidak ditelusuri. Solusi di Kilau (tidak mengikat `request.session` ke lokal) belum dilepas.
 
 ## K-068: `OpenSSL::HMAC` dengan kunci `nil` (lewat parameter) atau data `nil` tidak raise di Spinel; CRuby raise TypeError
 
@@ -2780,7 +2784,7 @@ id.nil? ... self.id = 99 ... end`), lalu diverifikasi 2 repro kilau cocok CRuby.
 - Dampak di Kilau: `Kilau::Session#initialize` raise `ArgumentError` untuk rahasia `nil` atau kosong (tes `nil secret raises` di `framework/test/session_test.rb`), sehingga perilaku sama di kedua runtime. `Password` memvalidasi `nil`/kosong sebelum PBKDF2.
 - **Ukur ulang 2026-12-12, `2026.11.29+5734 (377c2aebd2)`:** **masih ada**: kunci `nil` lewat parameter, `nil` literal, dan data `nil` menghasilkan digest tanpa error; CRuby raise TypeError.
 
-- **Perbaikan 2026-12-12:** PR matz/spinel#14890 MERGED 2026-12-13 (`a00b2e6629`, commit `0b14547be4`; gate fork run 48982180516, 24/24 hijau pada basis `485d5505b1`). Akar: class method `HMAC.hexdigest`/`.digest` tidak mengoersi `key`/`data`; `nil` di slot String-atau-nil sampai ke runtime sebagai NULL dan dibaca `""`. Belum terpasang di compiler lokal.
+- **Perbaikan 2026-12-12:** PR matz/spinel#14890 MERGED 2026-12-13 (`a00b2e6629`, commit `0b14547be4`; gate fork run 48982180516, 24/24 hijau pada basis `485d5505b1`). Akar: class method `HMAC.hexdigest`/`.digest` tidak mengoersi `key`/`data`; `nil` di slot String-atau-nil sampai ke runtime sebagai NULL dan dibaca `""`. Terpasang sejak bump 2026-12-14.
 
 ## K-069: method `[]` / `[]=` buatan sendiri (`Kilau::Session`) melebar ke untyped; mengganti nama keduanya menghapus pelebaran itu
 
@@ -2802,7 +2806,7 @@ id.nil? ... self.id = 99 ... end`), lalu diverifikasi 2 repro kilau cocok CRuby.
 - Lapisan: paket `openssl` Spinel (`packages/openssl/openssl/digest.rb`). Celah serupa K-068, ditemukan 2026-12-12 saat menelusurinya.
 - Repro: `repro/k070_digest_hexdigest_nil.rb`, diukur 2026-12-12 pada `2026.11.29+5734 (377c2aebd2)`: CRuby `TypeError`; Spinel `e3b0c442...` (SHA-256 dari string kosong), tanpa error.
 - Akar (terbukti 2026-12-12): class method meneruskan ke `new(name).hexdigest(data)`, dan `#digest(data = nil)` menganggap `nil` berarti "tanpa argumen". Kena juga `.digest`, `.base64digest`, `#digest(nil)` dan `#hexdigest(nil)`; `#base64digest(nil)` memang sama di CRuby. Jalur ini berbeda dari K-068.
-- Klasifikasi: divergensi perilaku, salah diam-diam. Status: **PR matz/spinel#14906 MERGED** (`79a61bd679`; susulan untuk argumen Symbol `:__sp_absent`: PR matz/spinel#15123 MERGED 2026-12-14, `715c59d3ae`) (commit `2ef5d447f5`; gate fork run 48988160592, 24/24 hijau pada basis `50e08ceb27`). Belum terpasang di compiler lokal.
+- Klasifikasi: divergensi perilaku, salah diam-diam. Status: **PR matz/spinel#14906 MERGED** (`79a61bd679`; susulan untuk argumen Symbol `:__sp_absent`: PR matz/spinel#15123 MERGED 2026-12-14, `715c59d3ae`) (commit `2ef5d447f5`; gate fork run 48988160592, 24/24 hijau pada basis `50e08ceb27`). Terpasang sejak bump 2026-12-14.
 
 ## K-071: salt `nil` di `PKCS5.pbkdf2_hmac` dan `KDF.hkdf` raise NoMethodError, bukan TypeError
 
@@ -2810,6 +2814,7 @@ id.nil? ... self.id = 99 ... end`), lalu diverifikasi 2 repro kilau cocok CRuby.
 - Repro: `repro/k071_kdf_nil_salt_no_method_error.rb`, diukur pada `377c2aebd2`: keduanya `NoMethodError` di Spinel, `TypeError` di CRuby.
 - Akar: belum ditelusuri.
 - Klasifikasi: hanya kelas error yang berbeda (program tetap gagal). Status: **belum diperbaiki**.
+- **Ukur ulang 2026-12-23 ~09:25 WITA, `2026.12.22+747 (cf1d36fc5f)`:** **TERTUTUP.** matz/spinel#17612 MERGED 2026-12-22; repro identik dengan CRuby (`TypeError`).
 
 ## Irisan kedua (sesi, CSRF, autentikasi): fakta desain dan tabel pengukuran
 
