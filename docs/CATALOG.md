@@ -1,5 +1,7 @@
 # Katalog batas AOT
 
+**Bump 2026-12-26 ~21:38 WITA**: compiler terpasang `2026.12.22+5124 (1343592650)`, naik dari `ec3b9fc963`; 57 repro: 53 identik, 4 beda (`k003`, `k006`, `k046`, `k056`), tidak berubah. Rincian di `docs/HANDOFF.md`.
+
 **Bump 2026-12-23 ~18:20 WITA**: compiler terpasang `2026.12.22+1118 (ec3b9fc963)`, naik dari `cf1d36fc5f`; 57 repro: 53 identik, 4 beda (`k003`, `k006`, `k046`, `k056`). K-050 selesai. Rincian di `docs/HANDOFF.md`.
 
 **Bump 2026-12-23 ~09:25 WITA**: compiler terpasang `2026.12.22+747 (cf1d36fc5f)`, naik dari `ad36eaca95`; 57 repro: 52 identik, 5 beda (`k003`, `k006`, `k046`, `k050`, `k056`). K-047 dan K-071 selesai; peringatan K-067 hilang. Rincian di `docs/HANDOFF.md`.
