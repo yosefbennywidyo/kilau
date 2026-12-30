@@ -3,6 +3,12 @@
 Entri terbaru di atas. Entri lama (2026-09-28 s.d. 2026-11-14) dihapus pada 2026-11-15 karena isinya sudah tertutup
 atau sudah dirangkum di bawah; versi lengkap terakhir ada di commit `59e79ef` (`git show 59e79ef:docs/HANDOFF.md`).
 
+## 2026-12-30 ~15:25 WITA -- bump `d13fe32358` terverifikasi di kilau
+
+- Kompiler terpasang `2026.12.22+8861 (d13fe32358)` (worktree `spinel-pcbase`, `make clean`, `make -j4 all COPT=-O2`, `make install COPT=-O2`), naik dari `0e7c74c0a9` (entri 2026-12-28).
+- Dari `spin clean`: `make test` exit 0 (tanpa `(cached)`), `test-cruby` 37 `ok`, `make e2e` (`examples/blog`) 106 `ok`; 57 `repro/*.rb` vs CRuby: 53 identik, 4 beda (`k003`, `k006`, `k046`, `k056`), sama dengan bump sebelumnya. Hanya stdout dan exit code.
+- Peringatan kompilasi hanya pada `k015` dan `k056`. Tidak diukur: benchmark dan `yield-sweep`.
+
 ## 2026-12-28 ~11:42 WITA -- bump `0e7c74c0a9` terverifikasi di kilau
 
 - Kompiler terpasang `2026.12.22+6664 (0e7c74c0a9)` (worktree bersih, `make -j6 all COPT=-O2`, `make install COPT=-O2`, di AC), naik dari `77cf3e38f6` (553 commit upstream). Dari `spin clean`: `make test` 36/36, 0 `(cached)`, `test-cruby` 37 `ok`, `make e2e` (`examples/blog`) 106 `ok`; 57 `repro/*.rb` vs CRuby: 53 identik, 4 beda (`k003`, `k006`, `k046`, `k056`), sama dengan bump `77cf3e38f6`. Hanya stdout dan exit code.
