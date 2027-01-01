@@ -3,6 +3,12 @@
 Entri terbaru di atas. Entri lama (2026-09-28 s.d. 2026-11-14) dihapus pada 2026-11-15 karena isinya sudah tertutup
 atau sudah dirangkum di bawah; versi lengkap terakhir ada di commit `59e79ef` (`git show 59e79ef:docs/HANDOFF.md`).
 
+## 2027-01-01 ~18:06 WITA -- bump `40efbd8462` terverifikasi di kilau
+
+- Kompiler terpasang `2026.12.22+11346 (40efbd8462)` (worktree bersih `spinel-bump`, `make -j4 all COPT=-O2`, `make install COPT=-O2`), naik dari `d13fe32358`.
+- Dari `spin clean`: `make test` 36/36 (0 `(cached)`), `test-cruby` 37 `ok`, `make e2e` (`examples/blog`) 106 `ok`; 57 `repro/*.rb` vs CRuby: 53 identik, 4 beda (`k003`, `k006`, `k046`, `k056`), sama dengan bump sebelumnya.
+- Peringatan kompilasi hanya pada `k015` dan `k056`. Tidak diukur: benchmark dan `yield-sweep`.
+
 ## 2026-12-30 ~15:25 WITA -- bump `d13fe32358` terverifikasi di kilau
 
 - Kompiler terpasang `2026.12.22+8861 (d13fe32358)` (worktree `spinel-pcbase`, `make clean`, `make -j4 all COPT=-O2`, `make install COPT=-O2`), naik dari `0e7c74c0a9` (entri 2026-12-28).
